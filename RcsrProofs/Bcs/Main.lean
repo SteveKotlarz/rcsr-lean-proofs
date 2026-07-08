@@ -13,8 +13,8 @@ import Mathlib.Algebra.BigOperators.Fin
 # The bcs coordination sequence: main theorem
 
 Assembles the per-class level-set counts into the coordination-sequence
-formula. `bcs_coordination_odd` handles odd shells `n = 2k+1 ≥ 3`; the even
-case lands in this file once `CountEven` completes.
+formula: odd shells via `bcs_coordination_odd`, even shells via
+`bcs_coordination_even`, unified in `bcs_coordination_sequence`.
 
 The statement is purely graph-theoretic: `sphere n` is the set of states of
 the bcs net whose graph distance from the base vertex (least walk length) is
@@ -115,8 +115,9 @@ theorem classCard_idx4 (n : ℕ) : classCard 4 n = CountEven.levelCard D5 n := r
 theorem classCard_idx5 (n : ℕ) : classCard 5 n = CountEven.levelCard D6 n := rfl
 theorem classCard_idx6 (n : ℕ) : classCard 6 n = CountEven.levelCard D7 n := rfl
 
-/-- **The bcs coordination sequence, even shells** (conditional on the `D1`
-level count, discharged once `levelCard_D1_closed` lands). -/
+/-- **The bcs coordination sequence, even shells** (stated with the `D1`
+level count as an explicit hypothesis; discharged by `levelCard_D1_closed` in
+`bcs_coordination_even` below). -/
 theorem bcs_coordination_even_of_D1 (k : ℕ) (hk : 2 ≤ k)
     (hD1 : CountEven.levelCard D1 (2 * k) = 6 * k ^ 2 + 2) :
     (sphere (2 * k)).ncard = 6 * (2 * k) ^ 2 + 2 := by

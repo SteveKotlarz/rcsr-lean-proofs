@@ -11,15 +11,15 @@ import Mathlib.Tactic.Ring
 /-!
 # `Adj` agrees with `nbrs`: the two hand transcriptions of the bcs net coincide
 
-`Leanlab/Bcs/Certificate.lean` encodes the bcs net's 24 voltage edges as the
+`RcsrProofs/Bcs/Certificate.lean` encodes the bcs net's 24 voltage edges as the
 flat list `edges` and derives directed neighbors `nbrs : BfsSt → List BfsSt`
-by folding over it. `Leanlab/Bcs/Distance.lean` independently encodes the same
+by folding over it. `RcsrProofs/Bcs/Distance.lean` independently encodes the same
 graph as the inductive relation `Adj : St → St → Prop` with 48 constructors
 (one per directed edge). These are two separate hand transcriptions of one
 graph; nothing before this file ties them together at the kernel level.
 
 `adj_iff_mem_nbrs` closes that gap: `Adj` and membership in `nbrs` agree on
-every state, class-by-class. Combined with `Leanlab/Bcs/KeyParse.lean`
+every state, class-by-class. Combined with `RcsrProofs/Bcs/KeyParse.lean`
 (published Systre key string parses to `edges`), this completes the chain
 key → `edges` → `Adj`.
 -/

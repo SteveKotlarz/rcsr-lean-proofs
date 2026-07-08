@@ -65,7 +65,7 @@ The proof route, file by file:
 ## Verify it yourself
 
 ```
-elan default stable   # Lean toolchain manager
+elan toolchain install $(cat lean-toolchain | tr -d '\n')   # or just: elan default $(cat lean-toolchain)
 lake exe cache get    # prebuilt mathlib (~5 GB download)
 lake build            # the kernel checks everything (~3 minutes)
 ```
