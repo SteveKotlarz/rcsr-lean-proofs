@@ -1,0 +1,10 @@
+name = "rcsr-lean-proofs"
+defaultTargets = ["RcsrProofs"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.31.0"
+
+[[lean_lib]]
+name = "RcsrProofs"
